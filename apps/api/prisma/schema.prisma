@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Url {
+  id          BigInt   @id @default(autoincrement()) @db.BigInt
+  shortCode   String   @map("short_code") @unique(map: "idx_urls_short_code_btree") @db.VarChar(16)
+  originalUrl String   @map("original_url") @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("urls")
+}
