@@ -1,0 +1,24 @@
+{
+  "name": "scalable-url-shortener",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scalable URL shortener monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -ws build",
+    "dev": "npm run -ws --if-present dev",
+    "lint": "npm run -ws --if-present lint",
+    "test": "npm run -ws --if-present test",
+    "typecheck": "npm run -ws --if-present typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
