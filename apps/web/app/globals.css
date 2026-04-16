@@ -1,0 +1,230 @@
+:root {
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --bg-main: #fff6e8;
+  --bg-accent: #ffe0b5;
+  --panel: rgba(255, 255, 255, 0.84);
+  --ink-900: #1a120b;
+  --ink-700: #5a3a2c;
+  --ink-500: #936853;
+  --brand: #d9480f;
+  --brand-strong: #b9380a;
+  --error: #b42318;
+  --border: rgba(90, 58, 44, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-heading);
+  color: var(--ink-900);
+  background:
+    radial-gradient(circle at 20% 20%, var(--bg-accent) 0%, transparent 38%),
+    radial-gradient(circle at 80% 80%, #ffd19c 0%, transparent 40%),
+    var(--bg-main);
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.hero-card {
+  width: min(720px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px rgba(70, 35, 15, 0.16);
+  animation: rise-in 500ms ease-out both;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(217, 72, 15, 0.12);
+  color: var(--brand-strong);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 1rem 0 0.6rem;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-700);
+  max-width: 62ch;
+}
+
+.url-form {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.url-form label {
+  font-size: 0.94rem;
+  color: var(--ink-700);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.65rem;
+}
+
+input[type="url"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  padding: 0.95rem 1rem;
+  font: inherit;
+  color: var(--ink-900);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+input[type="url"]:focus-visible {
+  outline: 2px solid rgba(217, 72, 15, 0.3);
+  outline-offset: 2px;
+}
+
+button,
+.result-actions a {
+  border: 0;
+  border-radius: 0.85rem;
+  padding: 0.95rem 1rem;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 120ms ease, background-color 140ms ease;
+}
+
+button {
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--brand-strong);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
+.preview {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.error {
+  margin: 0.8rem 0 0;
+  color: var(--error);
+  font-weight: 500;
+}
+
+.result-card {
+  margin-top: 1rem;
+  border: 1px solid rgba(217, 72, 15, 0.2);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.result-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  color: var(--ink-700);
+  font-size: 0.84rem;
+}
+
+.result-card > a {
+  font-weight: 700;
+  color: var(--brand-strong);
+  overflow-wrap: anywhere;
+}
+
+.result-meta {
+  margin: 0;
+  color: var(--ink-500);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.result-actions {
+  margin-top: 0.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.result-actions a {
+  background: rgba(26, 18, 11, 0.08);
+  color: var(--ink-900);
+}
+
+.result-actions a:hover {
+  background: rgba(26, 18, 11, 0.14);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  button,
+  .result-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
